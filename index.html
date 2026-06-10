@@ -1,0 +1,349 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{background:#0F172A;min-height:100vh;padding:1.5rem;color:#E2E8F0;font-family:var(--font-sans)}
+.hdr{text-align:center;margin-bottom:1.75rem}
+.hdr-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(167,139,250,0.1);border:0.5px solid rgba(167,139,250,0.3);border-radius:20px;padding:4px 12px;font-size:11px;color:#A78BFA;margin-bottom:10px}
+.hdr h1{font-size:22px;font-weight:500;color:#F1F5F9;margin-bottom:4px}
+.hdr p{font-size:13px;color:#64748B}
+.divider{height:0.5px;background:rgba(148,163,184,0.12);margin-bottom:1.5rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.card{background:#1E293B;border:0.5px solid rgba(148,163,184,0.12);border-radius:12px;padding:1.1rem}
+.card-title{font-size:11px;font-weight:500;color:#64748B;letter-spacing:0.06em;text-transform:uppercase;display:flex;align-items:center;gap:6px;margin-bottom:1rem}
+.card-title i{font-size:14px;color:#A78BFA}
+.field{margin-bottom:0.8rem}
+.field label{display:block;font-size:12px;color:#94A3B8;margin-bottom:5px;font-weight:500}
+.field select,.field textarea{width:100%;background:#0F172A;border:0.5px solid rgba(148,163,184,0.18);border-radius:7px;color:#CBD5E1;font-size:13px;padding:7px 10px;outline:none;transition:border-color 0.2s;font-family:var(--font-sans)}
+.field select:focus,.field textarea:focus{border-color:#A78BFA}
+.field select option{background:#1E293B}
+.field textarea{resize:none;line-height:1.5}
+.srch-wrap{position:relative}
+.srch-wrap input{width:100%;background:#0F172A;border:0.5px solid rgba(148,163,184,0.18);border-radius:7px 7px 0 0;color:#CBD5E1;font-size:13px;padding:7px 10px 7px 32px;outline:none;font-family:var(--font-sans)}
+.srch-wrap input:focus{border-color:#A78BFA}
+.srch-icon{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:14px;color:#64748B;pointer-events:none}
+.ddlist{background:#1E293B;border:0.5px solid rgba(148,163,184,0.18);border-top:none;border-radius:0 0 7px 7px;max-height:150px;overflow-y:auto;display:none}
+.ddlist.open{display:block}
+.dditem{padding:7px 10px;font-size:13px;cursor:pointer;color:#94A3B8;transition:background 0.12s;display:flex;align-items:center;gap:8px}
+.dditem:hover,.dditem.sel{background:rgba(167,139,250,0.12);color:#C4B5FD}
+.dditem.sel::after{content:"✓";margin-left:auto;font-size:11px;color:#A78BFA}
+.sel-pill{display:none;background:rgba(167,139,250,0.12);border:0.5px solid rgba(167,139,250,0.3);border-top:none;border-radius:0 0 7px 7px;padding:5px 10px;font-size:12px;color:#A78BFA}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{background:#0F172A;border:0.5px solid rgba(148,163,184,0.18);border-radius:5px;padding:4px 9px;font-size:11px;color:#64748B;cursor:pointer;transition:all 0.15s;user-select:none;display:flex;align-items:center;gap:4px}
+.tag:hover{border-color:rgba(167,139,250,0.4);color:#A78BFA}
+.tag.on{background:rgba(167,139,250,0.12);border-color:rgba(167,139,250,0.4);color:#C4B5FD}
+.tag.on::before{content:"✓";font-size:10px}
+.preview-box{background:#0F172A;border:0.5px solid rgba(148,163,184,0.12);border-radius:8px;padding:1rem;min-height:160px;font-size:12px;line-height:1.8;color:#94A3B8}
+.preview-box.has-content{color:#CBD5E1}
+.hl{color:#A78BFA;font-weight:500}
+.hl2{color:#38BDF8}
+.char-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.char-count{font-size:11px;color:#334155}
+.action-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:0.75rem}
+.action-row.top{grid-template-columns:1fr 1fr 1fr 1fr;margin-top:0}
+.btn{background:rgba(30,41,59,0.8);border:0.5px solid rgba(148,163,184,0.18);border-radius:7px;color:#94A3B8;font-size:12px;padding:8px 10px;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:5px;font-family:var(--font-sans);white-space:nowrap}
+.btn:hover{border-color:rgba(167,139,250,0.4);color:#C4B5FD;background:rgba(167,139,250,0.08)}
+.btn:active{transform:scale(0.97)}
+.btn.accent{background:rgba(167,139,250,0.15);border-color:rgba(167,139,250,0.4);color:#C4B5FD}
+.btn.accent:hover{background:rgba(167,139,250,0.25)}
+.btn.cyan{background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.3);color:#38BDF8}
+.btn.cyan:hover{background:rgba(56,189,248,0.18)}
+.btn.danger{border-color:rgba(248,113,113,0.25);color:#F87171}
+.btn.danger:hover{background:rgba(248,113,113,0.08)}
+.btn.full{grid-column:1/-1;background:rgba(167,139,250,0.18);border-color:rgba(167,139,250,0.5);color:#E2E8F0;font-size:13px;padding:10px}
+.btn.full:hover{background:rgba(167,139,250,0.28)}
+.section-card{background:#1E293B;border:0.5px solid rgba(148,163,184,0.12);border-radius:12px;padding:1.1rem;margin-bottom:1rem}
+.caption-tabs{display:flex;gap:6px;margin-bottom:0.8rem}
+.ctab{background:#0F172A;border:0.5px solid rgba(148,163,184,0.15);border-radius:6px;padding:5px 12px;font-size:12px;color:#64748B;cursor:pointer;transition:all 0.15s}
+.ctab.active{background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);color:#38BDF8}
+.caption-box{background:#0F172A;border:0.5px solid rgba(148,163,184,0.12);border-radius:8px;padding:1rem;font-size:13px;line-height:1.8;color:#CBD5E1;white-space:pre-wrap;min-height:100px}
+.hashtag-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:0.8rem}
+.htag{background:rgba(56,189,248,0.08);border:0.5px solid rgba(56,189,248,0.25);border-radius:5px;padding:3px 9px;font-size:12px;color:#38BDF8}
+.copy-all-btn{margin-top:0.8rem;width:100%}
+.toast{position:absolute;bottom:16px;right:16px;background:#1E293B;border:0.5px solid rgba(167,139,250,0.4);border-radius:8px;padding:9px 14px;font-size:12px;color:#A78BFA;display:none;z-index:10}
+.pip{display:inline-flex;align-items:center;gap:4px;background:rgba(56,189,248,0.1);border:0.5px solid rgba(56,189,248,0.25);border-radius:10px;padding:2px 8px;font-size:10px;color:#38BDF8;margin-left:6px}
+@media(max-width:560px){.cols{grid-template-columns:1fr}.action-row.top{grid-template-columns:1fr 1fr}}
+</style>
+
+<div class="app" style="position:relative">
+<h2 class="sr-only">Pronunciation Practice Prompt Generator with Facebook Caption Builder</h2>
+
+<div class="hdr">
+  <div class="hdr-badge"><i class="ti ti-microphone" aria-hidden="true"></i> AI Prompt Builder</div>
+  <h1>Pronunciation Practice Prompt Generator</h1>
+  <p>Generate AI image prompts + Facebook captions for phonetics study notes</p>
+</div>
+<div class="divider"></div>
+
+<div class="cols">
+  <div class="card">
+    <div class="card-title"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i> Prompt Configuration</div>
+
+    <div class="field">
+      <label>Sound <span class="pip"><i class="ti ti-search" style="font-size:10px" aria-hidden="true"></i> searchable</span></label>
+      <div class="srch-wrap">
+        <i class="ti ti-search srch-icon" aria-hidden="true"></i>
+        <input type="text" id="soundSearch" placeholder="Search sounds… e.g. /iː/" autocomplete="off" aria-label="Search sounds">
+        <div class="ddlist" id="soundDD"></div>
+        <div class="sel-pill" id="selSound"></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Level</label>
+      <select id="level" aria-label="Select level"><option value="">— select —</option><option>Beginner (A1)</option><option>Elementary (A2)</option><option>Intermediate (B1)</option><option>Upper Intermediate (B2)</option><option>Advanced (C1)</option></select>
+    </div>
+
+    <div class="field">
+      <label>Handwriting style</label>
+      <select id="handwriting" aria-label="Select handwriting style"><option value="">— select —</option><option>Teacher Handwriting</option><option>Neat Student Notes</option><option>Beautiful Cursive</option><option>Study Notes Style</option><option>Calligraphy</option><option>Block Print Writing</option><option>Exam Revision Notes</option><option>Bullet Journal</option><option>Aesthetic Notes</option><option>Phonetics Notebook</option></select>
+    </div>
+
+    <div class="field">
+      <label>Colour scheme</label>
+      <select id="colour" aria-label="Select colour scheme"><option value="">— select —</option><option>Pastel Blue</option><option>Pastel Pink</option><option>Pastel Green</option><option>Purple Notes</option><option>Yellow Highlighter</option><option>Colorful Educational</option><option>Dark Academia</option><option>Minimal Black &amp; White</option><option>Soft Beige</option><option>Rainbow Study Notes</option></select>
+    </div>
+
+    <div class="field">
+      <label>Paper texture</label>
+      <select id="paper" aria-label="Select paper texture"><option value="">— select —</option><option>White Notebook</option><option>College Ruled Paper</option><option>Yellow Lined Paper</option><option>Grid Paper</option><option>Graph Paper</option><option>Spiral Notebook</option><option>Premium Study Notebook</option><option>Bullet Journal</option><option>Vintage Paper</option><option>Teacher Lesson Planner</option></select>
+    </div>
+
+    <div class="field">
+      <label>Ink colour</label>
+      <select id="ink" aria-label="Select ink colour"><option value="">— select —</option><option>Black</option><option>Blue</option><option>Dark Blue</option><option>Purple</option><option>Green</option><option>Red</option><option>Brown</option><option>Multi-color</option></select>
+    </div>
+
+    <div class="field">
+      <label>Annotations <span class="pip">multi-select</span></label>
+      <div class="tags" id="annTags"></div>
+    </div>
+
+    <div class="field">
+      <label>Custom notes <span style="color:#334155">(optional)</span></label>
+      <textarea id="custom" rows="2" placeholder="Extra instructions…" aria-label="Custom notes"></textarea>
+    </div>
+
+    <div class="action-row top" style="margin-top:0.5rem">
+      <button class="btn accent" id="genBtn"><i class="ti ti-sparkles" aria-hidden="true"></i> Generate</button>
+      <button class="btn" id="randBtn"><i class="ti ti-dice" aria-hidden="true"></i> Random</button>
+      <button class="btn" id="saveBtn"><i class="ti ti-bookmark" aria-hidden="true"></i> Save</button>
+      <button class="btn danger" id="resetBtn"><i class="ti ti-trash" aria-hidden="true"></i> Reset</button>
+    </div>
+  </div>
+
+  <div class="card" style="display:flex;flex-direction:column;gap:0.75rem">
+    <div class="card-title"><i class="ti ti-file-text" aria-hidden="true"></i> Live prompt preview</div>
+    <div class="preview-box" id="prevBox"><span style="color:#334155;font-style:italic">Configure options on the left to see your AI image prompt…</span></div>
+    <div class="char-row">
+      <span class="char-count" id="charCount"></span>
+      <button class="btn cyan" id="copyPromptBtn" style="padding:5px 12px;font-size:11px"><i class="ti ti-copy" aria-hidden="true"></i> Copy prompt</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-card">
+  <div class="card-title"><i class="ti ti-brand-facebook" aria-hidden="true"></i> Facebook caption builder</div>
+  <div class="caption-tabs">
+    <button class="ctab active" data-tab="engaging" id="tab0">Engaging &amp; warm</button>
+    <button class="ctab" data-tab="teacher" id="tab1">Teacher-focused</button>
+    <button class="ctab" data-tab="viral" id="tab2">Viral / hook style</button>
+  </div>
+  <div class="caption-box" id="captionBox"><span style="color:#334155;font-style:italic">Generate a prompt first — captions update automatically based on your selected sound and level.</span></div>
+  <div class="hashtag-row" id="hashtagRow"></div>
+  <div class="action-row" style="margin-top:0.75rem">
+    <button class="btn full copy-all-btn cyan" id="copyAllBtn"><i class="ti ti-copy" aria-hidden="true"></i> Copy caption + hashtags</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+const sounds=["/iː/ (sheep)","/ɪ/ (ship)","/e/ (bed)","/æ/ (cat)","/ʌ/ (cup)","/ɑː/ (car)","/ɒ/ (hot)","/ɔː/ (law)","/ʊ/ (book)","/uː/ (food)","/ə/ (about)","/ɜː/ (bird)","/eɪ/ (day)","/aɪ/ (my)","/ɔɪ/ (boy)","/aʊ/ (now)","/əʊ/ (go)","/ɪə/ (ear)","/eə/ (hair)","/ʊə/ (tour)","/θ/ (think)","/ð/ (this)","/ʃ/ (she)","/ʒ/ (vision)","/tʃ/ (chair)","/dʒ/ (job)","/ŋ/ (sing)","Word Stress","Sentence Stress","Intonation"];
+const anns=["IPA Symbol","Example Words","Minimal Pairs","Mouth Diagram","Tongue Position Guide","Lip Position Guide","Word Stress Marking","Sentence Stress Marking","Intonation Arrows","Pronunciation Tips","Common Mistakes","Practice Sentence","Listening Exercise","Memory Trick","Teacher Notes"];
+
+const hashtagSets={
+  vowels:["#EnglishVowels","#VowelSounds","#LearnEnglish","#EnglishPronunciation","#PhoneticsPractice","#ESLTeacher","#EnglishSounds","#SpeakEnglishFluently"],
+  consonants:["#EnglishConsonants","#PhoneticsPractice","#LearnEnglish","#ESLTeacher","#EnglishPronunciation","#EnglishSounds","#TeachingEnglish","#IPAChart"],
+  stress:["#EnglishFluency","#WordStress","#LearnEnglish","#AccentTraining","#ESLTeacher","#EnglishPronunciation","#SpeakEnglish","#EnglishLearning"],
+  default:["#EnglishPronunciation","#LearnEnglish","#PhoneticsPractice","#EnglishSounds","#IPAChart","#ESLTeacher","#TeachingEnglish","#SpeakEnglishFluently"]
+};
+
+let selSound="",selAnns=new Set(),activeTab="engaging",generated=false;
+
+const soundSearch=document.getElementById("soundSearch");
+const soundDD=document.getElementById("soundDD");
+const selSoundEl=document.getElementById("selSound");
+
+function renderDD(f){
+  const items=sounds.filter(s=>s.toLowerCase().includes(f.toLowerCase()));
+  soundDD.innerHTML=items.map(s=>`<div class="dditem${s===selSound?" sel":""}" data-v="${s}">${s}</div>`).join("");
+  soundDD.querySelectorAll(".dditem").forEach(el=>el.addEventListener("click",()=>{
+    selSound=el.dataset.v;soundSearch.value=el.dataset.v;
+    selSoundEl.textContent="Selected: "+el.dataset.v;selSoundEl.style.display="block";
+    soundDD.classList.remove("open");updatePreview();updateCaption();
+  }));
+}
+soundSearch.addEventListener("focus",()=>{renderDD(soundSearch.value);soundDD.classList.add("open")});
+soundSearch.addEventListener("input",()=>{selSound="";selSoundEl.style.display="none";renderDD(soundSearch.value);soundDD.classList.add("open");updatePreview();updateCaption()});
+document.addEventListener("click",e=>{if(!e.target.closest(".srch-wrap"))soundDD.classList.remove("open")});
+
+const annWrap=document.getElementById("annTags");
+anns.forEach(a=>{
+  const t=document.createElement("div");t.className="tag";t.textContent=a;
+  t.addEventListener("click",()=>{
+    selAnns.has(a)?selAnns.delete(a):selAnns.add(a);
+    t.classList.toggle("on",selAnns.has(a));updatePreview();updateCaption();
+  });
+  annWrap.appendChild(t);
+});
+
+["level","handwriting","colour","paper","ink"].forEach(id=>document.getElementById(id).addEventListener("change",()=>{updatePreview();updateCaption()}));
+document.getElementById("custom").addEventListener("input",updatePreview);
+
+function buildPrompt(){
+  const s=selSound||"{sound}",lv=document.getElementById("level").value||"{level}",hw=document.getElementById("handwriting").value||"{handwriting_style}",ink=document.getElementById("ink").value||"{ink_colour}",paper=document.getElementById("paper").value||"{paper_texture}",colour=document.getElementById("colour").value||"{colour_scheme}";
+  const a=selAnns.size?Array.from(selAnns).join(", "):"{annotations}";
+  const custom=document.getElementById("custom").value.trim();
+  let p=`Handwritten pronunciation note illustrating the sound ${s}, level ${lv}, written in ${hw} handwriting using ${ink} ink on ${paper} paper. Include IPA symbol, example words, pronunciation tips, and ${a}. Use ${colour} highlights. Educational phonetics notebook page, realistic handwriting, mouth position diagram, pronunciation training worksheet, highly detailed study notes, premium educational design, ultra realistic, DSLR quality, Pinterest-ready educational content, 4K.`;
+  if(custom)p+=" "+custom;
+  return p;
+}
+
+function hlPrompt(p){
+  const keys=[selSound,document.getElementById("level").value,document.getElementById("handwriting").value,document.getElementById("ink").value,document.getElementById("paper").value,document.getElementById("colour").value].filter(Boolean);
+  let out=p;
+  keys.forEach((k,i)=>{const cls=i<1?"hl":"hl2";out=out.replace(k,`<span class="${cls}">${k}</span>`)});
+  if(selAnns.size){const a=Array.from(selAnns).join(", ");out=out.replace(a,`<span class="hl2">${a}</span>`)}
+  return out;
+}
+
+function updatePreview(){
+  const p=buildPrompt(),box=document.getElementById("prevBox");
+  box.innerHTML=hlPrompt(p);box.classList.add("has-content");
+  document.getElementById("charCount").textContent=p.length+" characters";
+}
+
+function getSoundCategory(){
+  const v=["/iː/","/ɪ/","/e/","/æ/","/ʌ/","/ɑː/","/ɒ/","/ɔː/","/ʊ/","/uː/","/ə/","/ɜː/","/eɪ/","/aɪ/","/ɔɪ/","/aʊ/","/əʊ/","/ɪə/","/eə/","/ʊə/"];
+  const c=["/θ/","/ð/","/ʃ/","/ʒ/","/tʃ/","/dʒ/","/ŋ/"];
+  if(selSound&&v.some(x=>selSound.startsWith(x)))return"vowels";
+  if(selSound&&c.some(x=>selSound.startsWith(x)))return"consonants";
+  if(selSound&&(selSound.includes("Stress")||selSound.includes("Intonation")))return"stress";
+  return"default";
+}
+
+function buildCaption(){
+  const s=selSound||"[sound]";
+  const lv=document.getElementById("level").value||"all levels";
+  const short=s.split(" ")[0];
+  const cats={
+    engaging:{
+      vowels:`Can you say "${s.includes("sheep")?"sheep":s.includes("ship")?"ship":s.includes("day")?"day":"this sound"}" perfectly? Let's master the ${s} sound!\n\nThis is one of the most common sounds in English — and once you get it right, your pronunciation will feel natural and confident!\n\nTips to nail it:\nSmile or relax your lips as needed\nPosition your tongue correctly\nHold the sound and feel the difference\nPractice with real words every day!\n\nPractice daily and you'll feel the improvement! Save this note for your study sessions.`,
+      default:`Master the ${short} sound today — one of the most important sounds in English!\n\nThis beautifully crafted phonetics note covers everything:\nIPA symbol with clear explanation\nExample words you use every day\nPronunciation tips that actually work\nPractice sentence to build fluency\n\nSay it. Feel it. Own it. Save this for daily practice!`
+    },
+    teacher:{
+      default:`Here is a classroom-ready pronunciation note for the ${short} sound — perfect for your ${lv} learners!\n\nThis study sheet covers:\nIPA symbol with mouth position\nExample words with context\nKey pronunciation tips\nA ready-to-use practice sentence\n\nShare this with your students or use it in your next phonetics lesson. Teaching pronunciation has never looked this good!\n\nTag a fellow English teacher who would love this!`
+    },
+    viral:{
+      default:`POV: You finally learned how to say the ${short} sound correctly.\n\nNobody told you it was THIS simple.\n\nThe secret? ${s.includes("iː")?"Smile wide, stretch your lips, and hold it long.":s.includes("θ")?"Put your tongue between your teeth — gently.":s.includes("Stress")?"Stress the RIGHT syllable — everything changes.":"Focus on tongue position and mouth shape."}\n\nSave this. Share this. Your English-learning journey starts here.\n\nWhich sound do you struggle with most? Comment below!`
+    }
+  };
+  const tabMap={engaging:"engaging",teacher:"teacher",viral:"viral"};
+  const t=tabMap[activeTab];
+  const cat=getSoundCategory();
+  const template=cats[t]?.[cat]||cats[t]?.default||cats.engaging.default;
+  return template;
+}
+
+function getHashtags(){
+  const cat=getSoundCategory();
+  return(hashtagSets[cat]||hashtagSets.default);
+}
+
+function updateCaption(){
+  if(!generated)return;
+  const box=document.getElementById("captionBox");
+  box.textContent=buildCaption();
+  const row=document.getElementById("hashtagRow");
+  row.innerHTML=getHashtags().map(h=>`<span class="htag">${h}</span>`).join("");
+}
+
+document.querySelectorAll(".ctab").forEach(t=>{
+  t.addEventListener("click",()=>{
+    document.querySelectorAll(".ctab").forEach(x=>x.classList.remove("active"));
+    t.classList.add("active");activeTab=t.dataset.tab;updateCaption();
+  });
+});
+
+document.getElementById("genBtn").addEventListener("click",()=>{
+  generated=true;updatePreview();updateCaption();toast("Prompt & caption generated!");
+});
+
+document.getElementById("copyPromptBtn").addEventListener("click",()=>{
+  navigator.clipboard.writeText(buildPrompt()).then(()=>toast("Prompt copied!")).catch(()=>toast("Select text manually"));
+});
+
+document.getElementById("copyAllBtn").addEventListener("click",()=>{
+  if(!generated){toast("Generate first!");return}
+  const caption=buildCaption();
+  const tags=getHashtags().join(" ");
+  const full=caption+"\n\n"+tags;
+  navigator.clipboard.writeText(full).then(()=>toast("Caption + hashtags copied!")).catch(()=>toast("Select text manually"));
+});
+
+const randFrom=a=>a[Math.floor(Math.random()*a.length)];
+document.getElementById("randBtn").addEventListener("click",()=>{
+  selSound=randFrom(sounds);soundSearch.value=selSound;
+  selSoundEl.textContent="Selected: "+selSound;selSoundEl.style.display="block";
+  document.getElementById("level").value=randFrom(["Beginner (A1)","Elementary (A2)","Intermediate (B1)","Upper Intermediate (B2)","Advanced (C1)"]);
+  document.getElementById("handwriting").value=randFrom(["Teacher Handwriting","Neat Student Notes","Beautiful Cursive","Phonetics Notebook"]);
+  document.getElementById("colour").value=randFrom(["Pastel Blue","Pastel Pink","Purple Notes","Dark Academia"]);
+  document.getElementById("paper").value=randFrom(["College Ruled Paper","Grid Paper","Spiral Notebook"]);
+  document.getElementById("ink").value=randFrom(["Black","Blue","Purple","Multi-color"]);
+  selAnns.clear();
+  const ra=anns.sort(()=>0.5-Math.random()).slice(0,4);
+  ra.forEach(a=>selAnns.add(a));
+  document.querySelectorAll(".tag").forEach(t=>t.classList.toggle("on",selAnns.has(t.textContent)));
+  generated=true;updatePreview();updateCaption();toast("Random example loaded!");
+});
+
+document.getElementById("saveBtn").addEventListener("click",()=>{
+  try{localStorage.setItem("pppg2",JSON.stringify({sound:selSound,level:document.getElementById("level").value,handwriting:document.getElementById("handwriting").value,colour:document.getElementById("colour").value,paper:document.getElementById("paper").value,ink:document.getElementById("ink").value,anns:Array.from(selAnns),custom:document.getElementById("custom").value}));toast("Template saved!");}catch(e){toast("Saved in session")}
+});
+
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  selSound="";soundSearch.value="";selSoundEl.style.display="none";
+  ["level","handwriting","colour","paper","ink"].forEach(id=>document.getElementById(id).value="");
+  selAnns.clear();document.querySelectorAll(".tag").forEach(t=>t.classList.remove("on"));
+  document.getElementById("custom").value="";generated=false;
+  document.getElementById("prevBox").innerHTML='<span style="color:#334155;font-style:italic">Configure options on the left to see your AI image prompt…</span>';
+  document.getElementById("prevBox").classList.remove("has-content");
+  document.getElementById("charCount").textContent="";
+  document.getElementById("captionBox").innerHTML='<span style="color:#334155;font-style:italic">Generate a prompt first — captions update automatically based on your selected sound and level.</span>';
+  document.getElementById("hashtagRow").innerHTML="";
+  toast("Form reset");
+});
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";t.style.opacity="1";setTimeout(()=>{t.style.opacity="0";setTimeout(()=>t.style.display="none",300)},2200)}
+
+try{
+  const s=JSON.parse(localStorage.getItem("pppg2")||"null");
+  if(s){
+    if(s.sound){selSound=s.sound;soundSearch.value=s.sound;selSoundEl.textContent="Selected: "+s.sound;selSoundEl.style.display="block"}
+    if(s.level)document.getElementById("level").value=s.level;
+    if(s.handwriting)document.getElementById("handwriting").value=s.handwriting;
+    if(s.colour)document.getElementById("colour").value=s.colour;
+    if(s.paper)document.getElementById("paper").value=s.paper;
+    if(s.ink)document.getElementById("ink").value=s.ink;
+    if(s.anns){s.anns.forEach(a=>{selAnns.add(a);document.querySelectorAll(".tag").forEach(t=>{if(t.textContent===a)t.classList.add("on")})})}
+    if(s.custom)document.getElementById("custom").value=s.custom;
+    updatePreview();
+  }
+}catch(e){}
+
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){generated=true;updatePreview();updateCaption();toast("Generated!")}
+  if((e.ctrlKey||e.metaKey)&&e.key==="k"){e.preventDefault();document.getElementById("resetBtn").click()}
+});
+</script>
